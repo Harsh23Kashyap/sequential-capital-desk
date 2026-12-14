@@ -1,0 +1,1371 @@
+{
+  "config": {
+    "version": 1,
+    "arms": 4,
+    "null_mean": 0.5,
+    "c": 0.26,
+    "alpha": 0.05,
+    "horizon": 512,
+    "replicates": 4096,
+    "seed": 2026121401,
+    "families": [
+      "bernoulli",
+      "beta8",
+      "contaminated_beta8"
+    ],
+    "policies": [
+      "round_robin",
+      "past_distance_with_forced_exploration"
+    ],
+    "means": {
+      "null": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "sparse": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dense": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "weak_mixed": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ]
+    },
+    "methods": [
+      "uniform_peak",
+      "fixed_priority",
+      "self_financing",
+      "retrospective_max"
+    ],
+    "fixed_prior": [
+      0.7,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "allocation_floor": 0.02,
+    "exhaustive_depth": 12
+  },
+  "cohorts": [
+    {
+      "id": "bernoulli:round_robin:null",
+      "family": "bernoulli",
+      "policy": "round_robin",
+      "means_label": "null",
+      "means": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 154,
+          "n": 4096,
+          "rate": 0.03759765625,
+          "wilson95": [
+            0.03219213497957013,
+            0.043869698618842795
+          ],
+          "restricted_stop_mean": 495.185791015625
+        },
+        "fixed_priority": {
+          "crossings": 196,
+          "n": 4096,
+          "rate": 0.0478515625,
+          "wilson95": [
+            0.0417277082068451,
+            0.05482272253458084
+          ],
+          "restricted_stop_mean": 489.87646484375
+        },
+        "self_financing": {
+          "crossings": 110,
+          "n": 4096,
+          "rate": 0.02685546875,
+          "wilson95": [
+            0.022330520952623504,
+            0.032267068019775774
+          ],
+          "restricted_stop_mean": 502.302001953125
+        },
+        "retrospective_max": {
+          "crossings": 574,
+          "n": 4096,
+          "rate": 0.14013671875,
+          "wilson95": [
+            0.1298429106067778,
+            0.15110489442176525
+          ],
+          "restricted_stop_mean": 445.495361328125
+        }
+      }
+    },
+    {
+      "id": "bernoulli:round_robin:sparse",
+      "family": "bernoulli",
+      "policy": "round_robin",
+      "means_label": "sparse",
+      "means": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 1297,
+          "n": 4096,
+          "rate": 0.316650390625,
+          "wilson95": [
+            0.3025822615624446,
+            0.33106210857082263
+          ],
+          "restricted_stop_mean": 440.12451171875
+        },
+        "fixed_priority": {
+          "crossings": 1648,
+          "n": 4096,
+          "rate": 0.40234375,
+          "wilson95": [
+            0.38742468836880956,
+            0.4174458150310664
+          ],
+          "restricted_stop_mean": 410.46142578125
+        },
+        "self_financing": {
+          "crossings": 1668,
+          "n": 4096,
+          "rate": 0.4072265625,
+          "wilson95": [
+            0.39227396029255585,
+            0.4223530179373263
+          ],
+          "restricted_stop_mean": 421.2392578125
+        },
+        "retrospective_max": {
+          "crossings": 1965,
+          "n": 4096,
+          "rate": 0.479736328125,
+          "wilson95": [
+            0.4644628337634039,
+            0.49504779569207036
+          ],
+          "restricted_stop_mean": 373.956787109375
+        }
+      }
+    },
+    {
+      "id": "bernoulli:round_robin:dense",
+      "family": "bernoulli",
+      "policy": "round_robin",
+      "means_label": "dense",
+      "means": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 1022,
+          "n": 4096,
+          "rate": 0.24951171875,
+          "wilson95": [
+            0.2364984256223606,
+            0.2629944155983213
+          ],
+          "restricted_stop_mean": 444.517333984375
+        },
+        "fixed_priority": {
+          "crossings": 942,
+          "n": 4096,
+          "rate": 0.22998046875,
+          "wilson95": [
+            0.21734965061563263,
+            0.2431172912850245
+          ],
+          "restricted_stop_mean": 445.015625
+        },
+        "self_financing": {
+          "crossings": 2337,
+          "n": 4096,
+          "rate": 0.570556640625,
+          "wilson95": [
+            0.5553384936749364,
+            0.5856425676186532
+          ],
+          "restricted_stop_mean": 378.763916015625
+        },
+        "retrospective_max": {
+          "crossings": 1822,
+          "n": 4096,
+          "rate": 0.44482421875,
+          "wilson95": [
+            0.4296642597851042,
+            0.4600875746358258
+          ],
+          "restricted_stop_mean": 366.74853515625
+        }
+      }
+    },
+    {
+      "id": "bernoulli:round_robin:weak_mixed",
+      "family": "bernoulli",
+      "policy": "round_robin",
+      "means_label": "weak_mixed",
+      "means": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 195,
+          "n": 4096,
+          "rate": 0.047607421875,
+          "wilson95": [
+            0.04149960185823609,
+            0.05456300514168953
+          ],
+          "restricted_stop_mean": 492.15625
+        },
+        "fixed_priority": {
+          "crossings": 247,
+          "n": 4096,
+          "rate": 0.060302734375,
+          "wilson95": [
+            0.053416447740937595,
+            0.06801299381700415
+          ],
+          "restricted_stop_mean": 485.9501953125
+        },
+        "self_financing": {
+          "crossings": 239,
+          "n": 4096,
+          "rate": 0.058349609375,
+          "wilson95": [
+            0.05157639552158395,
+            0.06595045610435532
+          ],
+          "restricted_stop_mean": 494.072265625
+        },
+        "retrospective_max": {
+          "crossings": 632,
+          "n": 4096,
+          "rate": 0.154296875,
+          "wilson95": [
+            0.1435586712460739,
+            0.16568291078948716
+          ],
+          "restricted_stop_mean": 442.3681640625
+        }
+      }
+    },
+    {
+      "id": "bernoulli:past_distance_with_forced_exploration:null",
+      "family": "bernoulli",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "null",
+      "means": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 138,
+          "n": 4096,
+          "rate": 0.03369140625,
+          "wilson95": [
+            0.02858798275530406,
+            0.039668670979103905
+          ],
+          "restricted_stop_mean": 496.672119140625
+        },
+        "fixed_priority": {
+          "crossings": 174,
+          "n": 4096,
+          "rate": 0.04248046875,
+          "wilson95": [
+            0.036720765859421654,
+            0.04909754256899746
+          ],
+          "restricted_stop_mean": 492.2880859375
+        },
+        "self_financing": {
+          "crossings": 124,
+          "n": 4096,
+          "rate": 0.0302734375,
+          "wilson95": [
+            0.02545043295801163,
+            0.03597668839539199
+          ],
+          "restricted_stop_mean": 500.239013671875
+        },
+        "retrospective_max": {
+          "crossings": 548,
+          "n": 4096,
+          "rate": 0.1337890625,
+          "wilson95": [
+            0.12370609064573858,
+            0.14455829710379647
+          ],
+          "restricted_stop_mean": 447.128662109375
+        }
+      }
+    },
+    {
+      "id": "bernoulli:past_distance_with_forced_exploration:sparse",
+      "family": "bernoulli",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "sparse",
+      "means": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 3467,
+          "n": 4096,
+          "rate": 0.846435546875,
+          "wilson95": [
+            0.835070294708276,
+            0.8571515944806638
+          ],
+          "restricted_stop_mean": 289.2333984375
+        },
+        "fixed_priority": {
+          "crossings": 3582,
+          "n": 4096,
+          "rate": 0.87451171875,
+          "wilson95": [
+            0.864014482855838,
+            0.8843071366056374
+          ],
+          "restricted_stop_mean": 262.5341796875
+        },
+        "self_financing": {
+          "crossings": 3475,
+          "n": 4096,
+          "rate": 0.848388671875,
+          "wilson95": [
+            0.8370792714105819,
+            0.8590452077103603
+          ],
+          "restricted_stop_mean": 280.0126953125
+        },
+        "retrospective_max": {
+          "crossings": 3655,
+          "n": 4096,
+          "rate": 0.892333984375,
+          "wilson95": [
+            0.882471412102709,
+            0.9014613404882891
+          ],
+          "restricted_stop_mean": 234.873046875
+        }
+      }
+    },
+    {
+      "id": "bernoulli:past_distance_with_forced_exploration:dense",
+      "family": "bernoulli",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "dense",
+      "means": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 2423,
+          "n": 4096,
+          "rate": 0.591552734375,
+          "wilson95": [
+            0.5764204218106346,
+            0.6065134812519817
+          ],
+          "restricted_stop_mean": 365.087646484375
+        },
+        "fixed_priority": {
+          "crossings": 2306,
+          "n": 4096,
+          "rate": 0.56298828125,
+          "wilson95": [
+            0.5477460365443357,
+            0.5781124887627441
+          ],
+          "restricted_stop_mean": 371.47216796875
+        },
+        "self_financing": {
+          "crossings": 3091,
+          "n": 4096,
+          "rate": 0.754638671875,
+          "wilson95": [
+            0.7412263625519112,
+            0.7675737998329121
+          ],
+          "restricted_stop_mean": 310.030029296875
+        },
+        "retrospective_max": {
+          "crossings": 3083,
+          "n": 4096,
+          "rate": 0.752685546875,
+          "wilson95": [
+            0.7392399099124056,
+            0.7656576625404152
+          ],
+          "restricted_stop_mean": 279.896728515625
+        }
+      }
+    },
+    {
+      "id": "bernoulli:past_distance_with_forced_exploration:weak_mixed",
+      "family": "bernoulli",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "weak_mixed",
+      "means": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 283,
+          "n": 4096,
+          "rate": 0.069091796875,
+          "wilson95": [
+            0.061722026347128256,
+            0.07726906990482466
+          ],
+          "restricted_stop_mean": 487.85546875
+        },
+        "fixed_priority": {
+          "crossings": 362,
+          "n": 4096,
+          "rate": 0.08837890625,
+          "wilson95": [
+            0.08006750508298303,
+            0.09746166674749436
+          ],
+          "restricted_stop_mean": 479.196533203125
+        },
+        "self_financing": {
+          "crossings": 406,
+          "n": 4096,
+          "rate": 0.09912109375,
+          "wilson95": [
+            0.09034195444308901,
+            0.108651462013402
+          ],
+          "restricted_stop_mean": 484.471435546875
+        },
+        "retrospective_max": {
+          "crossings": 812,
+          "n": 4096,
+          "rate": 0.1982421875,
+          "wilson95": [
+            0.18631815857752362,
+            0.2107316969280932
+          ],
+          "restricted_stop_mean": 429.64697265625
+        }
+      }
+    },
+    {
+      "id": "beta8:round_robin:null",
+      "family": "beta8",
+      "policy": "round_robin",
+      "means_label": "null",
+      "means": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "fixed_priority": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "self_financing": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "retrospective_max": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        }
+      }
+    },
+    {
+      "id": "beta8:round_robin:sparse",
+      "family": "beta8",
+      "policy": "round_robin",
+      "means_label": "sparse",
+      "means": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4095,
+          "n": 4096,
+          "rate": 0.999755859375,
+          "wilson95": [
+            0.9986182969663738,
+            0.9999569018847606
+          ],
+          "restricted_stop_mean": 232.8115234375
+        },
+        "fixed_priority": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 181.847900390625
+        },
+        "self_financing": {
+          "crossings": 4069,
+          "n": 4096,
+          "rate": 0.993408203125,
+          "wilson95": [
+            0.9904260923610462,
+            0.9954656892110803
+          ],
+          "restricted_stop_mean": 277.80029296875
+        },
+        "retrospective_max": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 164.4462890625
+        }
+      }
+    },
+    {
+      "id": "beta8:round_robin:dense",
+      "family": "beta8",
+      "policy": "round_robin",
+      "means_label": "dense",
+      "means": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4079,
+          "n": 4096,
+          "rate": 0.995849609375,
+          "wilson95": [
+            0.9933629968413301,
+            0.9974070221457995
+          ],
+          "restricted_stop_mean": 304.909912109375
+        },
+        "fixed_priority": {
+          "crossings": 4048,
+          "n": 4096,
+          "rate": 0.98828125,
+          "wilson95": [
+            0.9844979568178159,
+            0.9911495261828039
+          ],
+          "restricted_stop_mean": 316.93798828125
+        },
+        "self_financing": {
+          "crossings": 4079,
+          "n": 4096,
+          "rate": 0.995849609375,
+          "wilson95": [
+            0.9933629968413301,
+            0.9974070221457995
+          ],
+          "restricted_stop_mean": 307.4033203125
+        },
+        "retrospective_max": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 236.998046875
+        }
+      }
+    },
+    {
+      "id": "beta8:round_robin:weak_mixed",
+      "family": "beta8",
+      "policy": "round_robin",
+      "means_label": "weak_mixed",
+      "means": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 10,
+          "n": 4096,
+          "rate": 0.00244140625,
+          "wilson95": [
+            0.0013266895763215114,
+            0.004488525246046777
+          ],
+          "restricted_stop_mean": 512.783935546875
+        },
+        "fixed_priority": {
+          "crossings": 63,
+          "n": 4096,
+          "rate": 0.015380859375,
+          "wilson95": [
+            0.012040724876904885,
+            0.019629148244979834
+          ],
+          "restricted_stop_mean": 511.539306640625
+        },
+        "self_financing": {
+          "crossings": 2,
+          "n": 4096,
+          "rate": 0.00048828125,
+          "wilson95": [
+            0.00013391454481334652,
+            0.0017787103455524616
+          ],
+          "restricted_stop_mean": 512.979736328125
+        },
+        "retrospective_max": {
+          "crossings": 215,
+          "n": 4096,
+          "rate": 0.052490234375,
+          "wilson95": [
+            0.04607021358030948,
+            0.05974886824962235
+          ],
+          "restricted_stop_mean": 507.468994140625
+        }
+      }
+    },
+    {
+      "id": "beta8:past_distance_with_forced_exploration:null",
+      "family": "beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "null",
+      "means": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "fixed_priority": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "self_financing": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "retrospective_max": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        }
+      }
+    },
+    {
+      "id": "beta8:past_distance_with_forced_exploration:sparse",
+      "family": "beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "sparse",
+      "means": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 84.879638671875
+        },
+        "fixed_priority": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 69.984130859375
+        },
+        "self_financing": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 110.695068359375
+        },
+        "retrospective_max": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 64.889892578125
+        }
+      }
+    },
+    {
+      "id": "beta8:past_distance_with_forced_exploration:dense",
+      "family": "beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "dense",
+      "means": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4095,
+          "n": 4096,
+          "rate": 0.999755859375,
+          "wilson95": [
+            0.9986182969663738,
+            0.9999569018847606
+          ],
+          "restricted_stop_mean": 154.13623046875
+        },
+        "fixed_priority": {
+          "crossings": 4095,
+          "n": 4096,
+          "rate": 0.999755859375,
+          "wilson95": [
+            0.9986182969663738,
+            0.9999569018847606
+          ],
+          "restricted_stop_mean": 169.346435546875
+        },
+        "self_financing": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 223.23779296875
+        },
+        "retrospective_max": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 107.3876953125
+        }
+      }
+    },
+    {
+      "id": "beta8:past_distance_with_forced_exploration:weak_mixed",
+      "family": "beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "weak_mixed",
+      "means": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 1438,
+          "n": 4096,
+          "rate": 0.35107421875,
+          "wilson95": [
+            0.3366027114466331,
+            0.3658248062381778
+          ],
+          "restricted_stop_mean": 473.16455078125
+        },
+        "fixed_priority": {
+          "crossings": 1600,
+          "n": 4096,
+          "rate": 0.390625,
+          "wilson95": [
+            0.37579276074350965,
+            0.4056622030643515
+          ],
+          "restricted_stop_mean": 459.921875
+        },
+        "self_financing": {
+          "crossings": 123,
+          "n": 4096,
+          "rate": 0.030029296875,
+          "wilson95": [
+            0.02522696294347733,
+            0.035712334668425987
+          ],
+          "restricted_stop_mean": 510.712158203125
+        },
+        "retrospective_max": {
+          "crossings": 2869,
+          "n": 4096,
+          "rate": 0.700439453125,
+          "wilson95": [
+            0.6862289627225991,
+            0.7142743290491552
+          ],
+          "restricted_stop_mean": 393.80810546875
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:round_robin:null",
+      "family": "contaminated_beta8",
+      "policy": "round_robin",
+      "means_label": "null",
+      "means": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 1,
+          "n": 4096,
+          "rate": 0.000244140625,
+          "wilson95": [
+            4.309811523941186e-05,
+            0.0013817030336260863
+          ],
+          "restricted_stop_mean": 512.894287109375
+        },
+        "fixed_priority": {
+          "crossings": 2,
+          "n": 4096,
+          "rate": 0.00048828125,
+          "wilson95": [
+            0.00013391454481334652,
+            0.0017787103455524616
+          ],
+          "restricted_stop_mean": 512.829833984375
+        },
+        "self_financing": {
+          "crossings": 1,
+          "n": 4096,
+          "rate": 0.000244140625,
+          "wilson95": [
+            4.309811523941186e-05,
+            0.0013817030336260863
+          ],
+          "restricted_stop_mean": 512.896240234375
+        },
+        "retrospective_max": {
+          "crossings": 8,
+          "n": 4096,
+          "rate": 0.001953125,
+          "wilson95": [
+            0.0009900179449591885,
+            0.0038495493944084797
+          ],
+          "restricted_stop_mean": 512.344970703125
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:round_robin:sparse",
+      "family": "contaminated_beta8",
+      "policy": "round_robin",
+      "means_label": "sparse",
+      "means": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4019,
+          "n": 4096,
+          "rate": 0.981201171875,
+          "wilson95": [
+            0.9765686419356131,
+            0.9849319525614978
+          ],
+          "restricted_stop_mean": 256.479736328125
+        },
+        "fixed_priority": {
+          "crossings": 4078,
+          "n": 4096,
+          "rate": 0.99560546875,
+          "wilson95": [
+            0.9930638103960733,
+            0.9972183848495558
+          ],
+          "restricted_stop_mean": 203.80322265625
+        },
+        "self_financing": {
+          "crossings": 3835,
+          "n": 4096,
+          "rate": 0.936279296875,
+          "wilson95": [
+            0.9283826877232538,
+            0.9433583383378
+          ],
+          "restricted_stop_mean": 308.0927734375
+        },
+        "retrospective_max": {
+          "crossings": 4085,
+          "n": 4096,
+          "rate": 0.997314453125,
+          "wilson95": [
+            0.9951972177470491,
+            0.9984997436890822
+          ],
+          "restricted_stop_mean": 185.896240234375
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:round_robin:dense",
+      "family": "contaminated_beta8",
+      "policy": "round_robin",
+      "means_label": "dense",
+      "means": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 3995,
+          "n": 4096,
+          "rate": 0.975341796875,
+          "wilson95": [
+            0.9701285156377056,
+            0.9796643090633977
+          ],
+          "restricted_stop_mean": 300.494384765625
+        },
+        "fixed_priority": {
+          "crossings": 3912,
+          "n": 4096,
+          "rate": 0.955078125,
+          "wilson95": [
+            0.9482970594777964,
+            0.9610063946787812
+          ],
+          "restricted_stop_mean": 315.8505859375
+        },
+        "self_financing": {
+          "crossings": 3982,
+          "n": 4096,
+          "rate": 0.97216796875,
+          "wilson95": [
+            0.9666710641443907,
+            0.9767800519172087
+          ],
+          "restricted_stop_mean": 307.178955078125
+        },
+        "retrospective_max": {
+          "crossings": 4081,
+          "n": 4096,
+          "rate": 0.996337890625,
+          "wilson95": [
+            0.9939662587473084,
+            0.9977794077228217
+          ],
+          "restricted_stop_mean": 220.56103515625
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:round_robin:weak_mixed",
+      "family": "contaminated_beta8",
+      "policy": "round_robin",
+      "means_label": "weak_mixed",
+      "means": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 74,
+          "n": 4096,
+          "rate": 0.01806640625,
+          "wilson95": [
+            0.014416028944668636,
+            0.02261990533371949
+          ],
+          "restricted_stop_mean": 510.7080078125
+        },
+        "fixed_priority": {
+          "crossings": 172,
+          "n": 4096,
+          "rate": 0.0419921875,
+          "wilson95": [
+            0.03626684581905941,
+            0.0485758151263591
+          ],
+          "restricted_stop_mean": 506.893310546875
+        },
+        "self_financing": {
+          "crossings": 20,
+          "n": 4096,
+          "rate": 0.0048828125,
+          "wilson95": [
+            0.0031631598704827783,
+            0.007530292366888611
+          ],
+          "restricted_stop_mean": 512.55908203125
+        },
+        "retrospective_max": {
+          "crossings": 462,
+          "n": 4096,
+          "rate": 0.11279296875,
+          "wilson95": [
+            0.10346579745033128,
+            0.12284574853017712
+          ],
+          "restricted_stop_mean": 495.70166015625
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:past_distance_with_forced_exploration:null",
+      "family": "contaminated_beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "null",
+      "means": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 1,
+          "n": 4096,
+          "rate": 0.000244140625,
+          "wilson95": [
+            4.309811523941186e-05,
+            0.0013817030336260863
+          ],
+          "restricted_stop_mean": 512.929443359375
+        },
+        "fixed_priority": {
+          "crossings": 1,
+          "n": 4096,
+          "rate": 0.000244140625,
+          "wilson95": [
+            4.309811523941186e-05,
+            0.0013817030336260863
+          ],
+          "restricted_stop_mean": 512.8896484375
+        },
+        "self_financing": {
+          "crossings": 0,
+          "n": 4096,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0009369774073651883
+          ],
+          "restricted_stop_mean": 513.0
+        },
+        "retrospective_max": {
+          "crossings": 12,
+          "n": 4096,
+          "rate": 0.0029296875,
+          "wilson95": [
+            0.0016767322242621596,
+            0.005114130081106749
+          ],
+          "restricted_stop_mean": 511.893310546875
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:past_distance_with_forced_exploration:sparse",
+      "family": "contaminated_beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "sparse",
+      "means": [
+        0.65,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4094,
+          "n": 4096,
+          "rate": 0.99951171875,
+          "wilson95": [
+            0.9982212896544476,
+            0.9998660854551866
+          ],
+          "restricted_stop_mean": 102.055419921875
+        },
+        "fixed_priority": {
+          "crossings": 4094,
+          "n": 4096,
+          "rate": 0.99951171875,
+          "wilson95": [
+            0.9982212896544476,
+            0.9998660854551866
+          ],
+          "restricted_stop_mean": 86.099853515625
+        },
+        "self_financing": {
+          "crossings": 4094,
+          "n": 4096,
+          "rate": 0.99951171875,
+          "wilson95": [
+            0.9982212896544476,
+            0.9998660854551866
+          ],
+          "restricted_stop_mean": 129.0615234375
+        },
+        "retrospective_max": {
+          "crossings": 4094,
+          "n": 4096,
+          "rate": 0.99951171875,
+          "wilson95": [
+            0.9982212896544476,
+            0.9998660854551866
+          ],
+          "restricted_stop_mean": 80.518798828125
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:past_distance_with_forced_exploration:dense",
+      "family": "contaminated_beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "dense",
+      "means": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 4094,
+          "n": 4096,
+          "rate": 0.99951171875,
+          "wilson95": [
+            0.9982212896544476,
+            0.9998660854551866
+          ],
+          "restricted_stop_mean": 153.58154296875
+        },
+        "fixed_priority": {
+          "crossings": 4094,
+          "n": 4096,
+          "rate": 0.99951171875,
+          "wilson95": [
+            0.9982212896544476,
+            0.9998660854551866
+          ],
+          "restricted_stop_mean": 169.037353515625
+        },
+        "self_financing": {
+          "crossings": 4087,
+          "n": 4096,
+          "rate": 0.997802734375,
+          "wilson95": [
+            0.9958290482073086,
+            0.9988435607118235
+          ],
+          "restricted_stop_mean": 214.55615234375
+        },
+        "retrospective_max": {
+          "crossings": 4096,
+          "n": 4096,
+          "rate": 1.0,
+          "wilson95": [
+            0.9990630225926348,
+            0.9999999999999999
+          ],
+          "restricted_stop_mean": 105.411376953125
+        }
+      }
+    },
+    {
+      "id": "contaminated_beta8:past_distance_with_forced_exploration:weak_mixed",
+      "family": "contaminated_beta8",
+      "policy": "past_distance_with_forced_exploration",
+      "means_label": "weak_mixed",
+      "means": [
+        0.55,
+        0.45,
+        0.5,
+        0.5
+      ],
+      "methods": {
+        "uniform_peak": {
+          "crossings": 1315,
+          "n": 4096,
+          "rate": 0.321044921875,
+          "wilson95": [
+            0.3069204386209606,
+            0.33550475885931225
+          ],
+          "restricted_stop_mean": 465.136474609375
+        },
+        "fixed_priority": {
+          "crossings": 1446,
+          "n": 4096,
+          "rate": 0.35302734375,
+          "wilson95": [
+            0.33853550484662703,
+            0.36779460277018633
+          ],
+          "restricted_stop_mean": 454.603271484375
+        },
+        "self_financing": {
+          "crossings": 297,
+          "n": 4096,
+          "rate": 0.072509765625,
+          "wilson95": [
+            0.06496209834704589,
+            0.08085853028591136
+          ],
+          "restricted_stop_mean": 504.535888671875
+        },
+        "retrospective_max": {
+          "crossings": 2406,
+          "n": 4096,
+          "rate": 0.58740234375,
+          "wilson95": [
+            0.5722508336399259,
+            0.602390065817185
+          ],
+          "restricted_stop_mean": 398.649169921875
+        }
+      }
+    }
+  ],
+  "primary": {
+    "estimand": "self_financing minus uniform_peak crossing probability by512; equal6sparsecohort weight",
+    "estimate": 0.006876627604166667,
+    "paired_monte_carlo95": [
+      0.0009090962166698503,
+      0.012844158991663484
+    ],
+    "cohorts": 6,
+    "trajectories": 24576
+  },
+  "total_trajectories": 98304,
+  "interpretation": "Authored bounded point-null monitoring experiment; not a full paper replication or clinical/production validation."
+}

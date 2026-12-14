@@ -1,0 +1,11 @@
+{
+  "corrected_first_fresh_identical": {
+    "analysis.json": true,
+    "samples.json": true,
+    "stopping.npz": true,
+    "exhaustive-0.npz": true,
+    "exhaustive-1.npz": true,
+    "independent-check.json": true
+  },
+  "original_and_corrected_seals_unchanged": true
+}

@@ -1,0 +1,7 @@
+DEBUG round_robin ['1', '1', '1', '229453/86528'] 1.7763568394002505e-15
+DEBUG past_distance_with_forced_exploration ['1', '1', '1', '70011075239/19770609664'] 0.05032882811411274
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/kyra-gan/debug_check.py", line 35, in <module>
+    print('DEBUG',policy,[str(q/F(2**depth)) for q in totals],maxdiff,flush=True);assert totals[:3]==[F(2**depth)]*3 and maxdiff<1e-10
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

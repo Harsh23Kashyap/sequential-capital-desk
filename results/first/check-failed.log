@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/kyra-gan/check.py", line 13, in <module>
+    se=float(np.sqrt(sum(float(row.var(ddof=1))/n for row in d))/6);interval=[float(d.mean())-1.959963984540054*se,float(d.mean())+1.959963984540054*se];assert np.allclose(interval,summary['primary']['paired_monte_carlo95'],rtol=0,atol=1e-15)
+                                                                                                                                                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,42 @@
+{
+  "cohorts": 24,
+  "trajectories": 98304,
+  "rational_checks": [
+    {
+      "policy": "round_robin",
+      "leaves": 4096,
+      "valid_terminal_expectations": [
+        "1",
+        "1",
+        "1"
+      ],
+      "retrospective_max_expectation": "229453/86528",
+      "crossing_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_float_difference": 1.7763568394002505e-15
+    },
+    {
+      "policy": "past_distance_with_forced_exploration",
+      "leaves": 4096,
+      "valid_terminal_expectations": [
+        "1",
+        "1",
+        "1"
+      ],
+      "retrospective_max_expectation": "70011075239/19770609664",
+      "crossing_counts": [
+        0,
+        128,
+        0,
+        288
+      ],
+      "max_float_difference": 2.1316282072803006e-14
+    }
+  ],
+  "sealed_inputs_unchanged": true,
+  "passed": true
+}
