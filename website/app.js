@@ -118,7 +118,32 @@ function readSaved() {
 function readNote() {
   return drafts.get(noteKey()) ?? readSaved();
 }
-function choose() {
+const indexedStudy = Boolean(document.querySelector('meta[name="capital-catalog"]'));
+let studyManifest, retryStudy = load;
+const cohortCache = new Map();
+
+async function readStudyAsset(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error(`Evidence HTTP ${response.status}`);
+  const bytes = await response.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const hash = Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+  if (hash !== studyManifest[path]) throw Error("Evidence checksum did not match");
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function getCohort(id) {
+  if (!indexedStudy) return data.samples.find(sample=>sample.id===id);
+  if (!cohortCache.has(id)) {
+    const entry = data.sample_index.find(sample=>sample.id===id);
+    if (!entry) throw Error("Unknown saved cohort");
+    const saved = await readStudyAsset(entry.file);
+    if (saved.id!==id || saved.outcomes.length!==16 || saved.arms.length!==16) throw Error("The cohort did not match its index");
+    cohortCache.set(id,saved);
+    if (cohortCache.size>4) cohortCache.delete(cohortCache.keys().next().value);
+  }
+  return cohortCache.get(id);
+}
+async function choose() {
   stop();
   custom = false;
   const c = data.analysis.cohorts.find(
@@ -128,7 +153,24 @@ function choose() {
       c.means_label === Object.keys(data.analysis.config.means)[mi],
   );
   cohort = c.id;
-  const s = data.samples.find((s) => s.id === cohort);
+  const needsDownload = indexedStudy && !cohortCache.has(cohort);
+  if (needsDownload) {
+    $("workspace").hidden = true;
+    $("status").textContent = "Checking the selected cohort’s saved traces…";
+  }
+  $("retry").hidden = true;
+  let s;
+  try {
+    s = await getCohort(cohort);
+  } catch (error) {
+    retryStudy = choose;
+    $("status").textContent = "Could not load this cohort: " + error.message;
+    $("retry").hidden = false;
+    return false;
+  }
+  $("workspace").hidden = false;
+  $("status").textContent = "Verified saved traces for this cohort.";
+
   const n = sampleIndex;
   $("sample").value = String(n);
   $("sample-status").textContent = "";
@@ -147,6 +189,7 @@ function choose() {
   $("context").textContent =
     `${familyNames[fi]} · ${policyNames[pi]} · ${signalNames[mi]} · preindexed trajectory ${n}/16. Selected by index, not by outcome.`;
   render();
+  return true;
 }
 function buttons(id, names, index, change) {
   $(id).replaceChildren();
@@ -154,11 +197,10 @@ function buttons(id, names, index, change) {
     const b = document.createElement("button");
     b.textContent = name;
     b.setAttribute("aria-pressed", String(index === i));
-    b.onclick = () => {
+    b.onclick = async () => {
       change(i);
       setupControls();
-      choose();
-      $(id).querySelectorAll("button")[i].focus({ preventScroll: true });
+      if (await choose()) $(id).querySelectorAll("button")[i].focus({ preventScroll: true });
     };
     $(id).append(b);
   });
@@ -337,19 +379,13 @@ async function load() {
   $("status").textContent = "Checking the saved experiment and traces…";
   $("retry").hidden = true;
   try {
-    let r = await fetch("manifest.json", { cache: "no-store" });
-    if (!r.ok) throw Error("Manifest HTTP" + r.status);
-    const m = await r.json();
-    r = await fetch("study.json");
-    if (!r.ok) throw Error("Study HTTP" + r.status);
-    const bytes = await r.arrayBuffer(),
-      sha = Array.from(
-        new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-        (x) => x.toString(16).padStart(2, "0"),
-      ).join("");
-    if (sha !== m["study.json"]) throw Error("Study checksum mismatch");
-    data = JSON.parse(new TextDecoder().decode(bytes));
-    if (data.analysis.cohorts.length !== 24 || data.samples.length !== 24)
+    retryStudy = load;
+    const response = await fetch("manifest.json", { cache: "no-store" });
+    if (!response.ok) throw Error("Manifest HTTP " + response.status);
+    studyManifest = await response.json();
+    data = await readStudyAsset(indexedStudy ? "catalog.json" : "study.json");
+    if (data.analysis.cohorts.length !== 24 ||
+        (indexedStudy ? data.sample_index.length : data.samples.length) !== 24)
       throw Error("Incomplete saved experiment");
     setupControls();
     aggregate();
@@ -375,11 +411,8 @@ async function load() {
       };
       $("legend").append(b);
     });
-    $("workspace").hidden = false;
     $("sample").disabled = false;
-    $("status").textContent =
-      "Verified ·24 cohorts ·384 preindexed replay traces · corrected implementation, independently checked.";
-    choose();
+    await choose();
     syncMotion();
   } catch (e) {
     $("workspace").hidden = true;
@@ -390,7 +423,7 @@ async function load() {
   }
 }
 $("retry").onclick = async () => {
-  await load();
+  await retryStudy();
   if (!$("workspace").hidden) $("sample").focus();
 };
 $("sample").onchange = () => {
